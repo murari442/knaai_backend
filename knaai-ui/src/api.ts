@@ -107,7 +107,7 @@ export function formatINR(amount: number): string {
   }).format(amount);
 }
 
-const API_ROOT = "/api";
+const API_ROOT = `${(import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "")}/api`;
 
 export async function api<T>(
   path: string,

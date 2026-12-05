@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: knaai-api
+    runtime: docker
+    dockerfilePath: ./knaai/Dockerfile
+    dockerContext: ./knaai
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: DB_HOST
+        fromDatabase:
+          name: knaai-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: knaai-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: knaai-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: knaai-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: knaai-db
+          property: password
+
+databases:
+  - name: knaai-db
+    databaseName: knaai
+    user: knaai
+    plan: free
