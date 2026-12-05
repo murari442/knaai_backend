@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Knaai API",
+    "description": "Postman collection for the Knaai salon and booking backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "userId", "value": "" },
+    { "key": "salonId", "value": "" },
+    { "key": "serviceId", "value": "" },
+    { "key": "slotId", "value": "" },
+    { "key": "bookingId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [ "const body = pm.response.json();", "if (body.id) pm.collectionVariables.set('userId', body.id);" ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"phoneNumber\": \"9876543210\",\n  \"emailId\": \"aarav.sharma@example.com\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api", "users"] }
+          }
+        },
+        {
+          "name": "List Users",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/users", "host": ["{{baseUrl}}"], "path": ["api", "users"] } }
+        },
+        {
+          "name": "Get User",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/users/{{userId}}", "host": ["{{baseUrl}}"], "path": ["api", "users", "{{userId}}"] } }
+        },
+        {
+          "name": "Get User Bookings",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/users/{{userId}}/bookings", "host": ["{{baseUrl}}"], "path": ["api", "users", "{{userId}}", "bookings"] } }
+        }
+      ]
+    },
+    {
+      "name": "Salons",
+      "item": [
+        {
+          "name": "Create Salon",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [ "const body = pm.response.json();", "if (body.id) pm.collectionVariables.set('salonId', body.id);" ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"The Style Studio\",\n  \"phoneNumber\": \"9123456780\",\n  \"emailId\": \"style.studio@example.com\",\n  \"address\": \"42 MG Road, Bengaluru, Karnataka\",\n  \"latitude\": 12.971599,\n  \"longitude\": 77.594566,\n  \"chairs\": 4\n}" },
+            "url": { "raw": "{{baseUrl}}/api/salons", "host": ["{{baseUrl}}"], "path": ["api", "salons"] }
+          }
+        },
+        {
+          "name": "Browse Nearby Salons",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/salons?latitude=12.971599&longitude=77.594566&rangeKm=10", "host": ["{{baseUrl}}"], "path": ["api", "salons"], "query": [{ "key": "latitude", "value": "12.971599" }, { "key": "longitude", "value": "77.594566" }, { "key": "rangeKm", "value": "10" }] } }
+        },
+        {
+          "name": "Get Salon",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/salons/{{salonId}}", "host": ["{{baseUrl}}"], "path": ["api", "salons", "{{salonId}}"] } }
+        },
+        {
+          "name": "Add Salon Service",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [ "const body = pm.response.json();", "if (body.id) pm.collectionVariables.set('serviceId', body.id);" ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Haircut and Styling\",\n  \"price\": 799.00\n}" },
+            "url": { "raw": "{{baseUrl}}/api/salons/{{salonId}}/services", "host": ["{{baseUrl}}"], "path": ["api", "salons", "{{salonId}}", "services"] }
+          }
+        },
+        {
+          "name": "Add Salon Slot",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [ "const body = pm.response.json();", "if (body.id) pm.collectionVariables.set('slotId', body.id);" ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"startTime\": \"2026-12-05T10:00:00+05:30\",\n  \"endTime\": \"2026-12-05T11:00:00+05:30\",\n  \"serviceId\": \"{{serviceId}}\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/salons/{{salonId}}/slots", "host": ["{{baseUrl}}"], "path": ["api", "salons", "{{salonId}}", "slots"] }
+          }
+        },
+        {
+          "name": "List Salon Slots",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/salons/{{salonId}}/slots", "host": ["{{baseUrl}}"], "path": ["api", "salons", "{{salonId}}", "slots"] } }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [ "const body = pm.response.json();", "if (body.id) pm.collectionVariables.set('bookingId', body.id);" ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"salonId\": \"{{salonId}}\",\n  \"slotId\": \"{{slotId}}\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/bookings", "host": ["{{baseUrl}}"], "path": ["api", "bookings"] }
+          }
+        },
+        {
+          "name": "Create Consecutive Range Booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"salonId\": \"{{salonId}}\",\n  \"slotIds\": [\n    \"{{slotId}}\"\n  ]\n}" },
+            "url": { "raw": "{{baseUrl}}/api/bookings/range", "host": ["{{baseUrl}}"], "path": ["api", "bookings", "range"] }
+          }
+        },
+        {
+          "name": "Update Booking Slot",
+          "request": { "method": "PUT", "url": { "raw": "{{baseUrl}}/api/bookings/{{bookingId}}/slot?slotId={{slotId}}", "host": ["{{baseUrl}}"], "path": ["api", "bookings", "{{bookingId}}", "slot"], "query": [{ "key": "slotId", "value": "{{slotId}}" }] } }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/bookings/{{bookingId}}/cancel", "host": ["{{baseUrl}}"], "path": ["api", "bookings", "{{bookingId}}", "cancel"] } }
+        },
+        {
+          "name": "Complete Booking",
+          "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/bookings/{{bookingId}}/complete", "host": ["{{baseUrl}}"], "path": ["api", "bookings", "{{bookingId}}", "complete"] } }
+        },
+        {
+          "name": "Delete Booking",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/bookings/{{bookingId}}", "host": ["{{baseUrl}}"], "path": ["api", "bookings", "{{bookingId}}"] } }
+        },
+        {
+          "name": "List Salon Bookings",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/bookings/salons/{{salonId}}", "host": ["{{baseUrl}}"], "path": ["api", "bookings", "salons", "{{salonId}}"] } }
+        }
+      ]
+    }
+  ]
+}
